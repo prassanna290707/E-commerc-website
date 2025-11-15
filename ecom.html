@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>E-Commerce Demo</title>
+<style>
+body {font-family:Arial;margin:20px;}
+nav a {margin:0 15px;text-decoration:none;font-weight:bold;}
+.card{
+    border:1px solid #ccc;
+    padding:10px;
+    border-radius:8px;
+    text-align:center;
+}
+.small{
+    padding:4px 10px;
+    margin-right:5px;
+    cursor:pointer;
+}
+.hidden{display:none;}
+input{
+    padding:6px;margin:6px 0;width:250px;
+}
+button{padding:6px 14px;cursor:pointer;margin-top:5px;}
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('products')">Products</a>
+<a href="#" onclick="showPage('login')">Login</a>
+<a href="#" onclick="showPage('register')">Register</a>
+<a href="#" onclick="showPage('contact')">Contact Us</a>
+<a href="#" onclick="showPage('about')">About Us</a>
+</nav>
+
+<hr>
+
+<div id="home">
+<h2>Welcome to Our E-Commerce Website</h2>
+<p>All products available at best price!</p>
+</div>
+
+<!-- PRODUCT PAGE -->
+<div id="products" class="hidden">
+<h2>Products</h2>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+
+<!-- PHONE -->
+<div class="card">
+  <div style="font-weight:600">Phone</div>
+  <img src="https://img-prd-pim.poorvika.com/cdn-cgi/image/width=1600,height=1600,quality=75/product/Apple-iphone-17-pro-cosmic-orange-256gb-Front-Back-View.png" 
+       alt="Phone image" width="180">
+  <div style="margin-top:8px">
+    <button class="small" onclick="orderProduct('Phone')">Order</button>
+    <button class="small" onclick="addWishlist('Phone')">Wishlist</button>
+  </div>
+</div>
+
+<div class="card">
+  <div style="font-weight:600">Laptop</div>
+  <img src="https://m.media-amazon.com/images/I/51DTLOME4sL._SY300_SX300_QL70_FMwebp_.jpg" 
+       alt="Laptop image" width="180">
+  <div style="margin-top:8px">
+    <button class="small" onclick="orderProduct('Laptop')">Order</button>
+    <button class="small" onclick="addWishlist('Laptop')">Wishlist</button>
+  </div>
+</div>
+
+<!-- CAMERA -->
+<div class="card">
+  <div style="font-weight:600">Camera</div>
+  <img src="https://m.media-amazon.com/images/I/81LskAU5h1L._SX679_.jpg" 
+       alt="Camera image" width="180">
+  <div style="margin-top:8px">
+    <button class="small" onclick="orderProduct('Camera')">Order</button>
+    <button class="small" onclick="addWishlist('Camera')">Wishlist</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<div id="login" class="hidden">
+<h2>Login</h2>
+<input id="loginEmail" type="email" placeholder="Email"><br>
+<input id="loginPass" type="password" placeholder="Password"><br>
+<button onclick="validateLogin()">Login</button>
+<p id="loginMsg"></p>
+</div>
+
+<div id="register" class="hidden">
+<h2>User Registration</h2>
+<input id="regName" type="text" placeholder="Full Name"><br>
+<input id="regEmail" type="email" placeholder="Email"><br>
+<input id="regPass" type="password" placeholder="Password"><br>
+<button onclick="validateRegister()">Register</button>
+<p id="regMsg"></p>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="hidden">
+<h2>Contact Us</h2>
+<p>Email: support@shop.com<br>Phone: 9876543210</p>
+</div>
+
+<div id="about" class="hidden">
+<h2>About Us</h2>
+<p>We provide the best electronics at affordable prices.</p>
+</div>
+
+<script>
+function showPage(id){
+    ['home','products','login','register','contact','about']
+    .forEach(x=>document.getElementById(x).classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+}
+
+function validateLogin(){
+    let email=document.getElementById("loginEmail").value;
+    let pass=document.getElementById("loginPass").value;
+    if(email=="" || pass==""){
+        document.getElementById("loginMsg").innerHTML="All fields required!";
+    } else {
+        document.getElementById("loginMsg").innerHTML="Login successful!";
+    }
+}
+
+function validateRegister(){
+    let name=document.getElementById("regName").value;
+    let email=document.getElementById("regEmail").value;
+    let pass=document.getElementById("regPass").value;
+    if(name=="" || email=="" || pass==""){
+        document.getElementById("regMsg").innerHTML="All fields required!";
+    } else {
+        document.getElementById("regMsg").innerHTML="Registration successful!";
+    }
+}
+
+function orderProduct(p){
+    alert(p+" added to Orders!");
+}
+
+function addWishlist(p){
+    alert(p+" added to Wishlist!");
+}
+</script>
+
+</body>
+</html>
